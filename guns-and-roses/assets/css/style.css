@@ -473,17 +473,20 @@ footer a{color:var(--muted)}
 .intro-kicker::before,.intro-kicker::after{content:"";width:min(88px,18vw);height:1px;
   background:linear-gradient(90deg,transparent,var(--red))}
 .intro-kicker::after{background:linear-gradient(90deg,var(--red),transparent)}
-/* Royal-gold display + gothic-gold accents, echoing the poster's title */
-.intro-title{font-family:'Cinzel Decorative','Cinzel','Playfair Display','Times New Roman',serif;
-  font-size:clamp(1.3rem,6.4vw,3.9rem);font-weight:700;line-height:1.28;letter-spacing:.05em;text-transform:uppercase;
-  color:#f3d18a;text-shadow:0 2px 0 rgba(92,61,16,.85),0 6px 34px rgba(0,0,0,.65),0 0 26px rgba(212,162,78,.35)}
+/* Sample 7 — Bodoni Moda fashion editorial, matching the poster title:
+   letterspaced caps over large italic gold, red running through the shine */
+.intro-title{font-family:'Bodoni Moda','Playfair Display','Times New Roman',serif;
+  font-weight:700;line-height:1.05;color:var(--cream)}
 .intro-title .tline{display:block;white-space:nowrap}
-.intro-title em{font-family:'Pirata One','Cinzel Decorative','Cinzel','Times New Roman',serif;
-  font-style:normal;font-weight:400;font-size:1.42em;line-height:.9;letter-spacing:.01em;text-transform:capitalize;
-  vertical-align:-.06em;padding:0 .06em .04em;
-  background:linear-gradient(100deg,#9a6f2a 0%,#d4a24e 22%,#ffeec0 44%,#e01a38 70%,#f3d18a 100%);
+.intro-title .caps{font-size:clamp(.95rem,3.4vw,1.45rem);font-weight:500;letter-spacing:.44em;text-indent:.44em;
+  text-transform:uppercase;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.intro-title .caps:first-child{margin-bottom:.35em}
+.intro-title .caps:nth-child(3){margin:.55em 0 .3em}
+.intro-title em{font-style:italic;font-weight:800;font-size:clamp(3.1rem,11.5vw,5.8rem);line-height:.98;
+  letter-spacing:.005em;padding:0 .08em .06em;
+  background:linear-gradient(100deg,#9a6f2a 0%,#d4a24e 24%,#ffeec0 46%,#e01a38 72%,#f3d18a 100%);
   background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shimmer 4.6s linear infinite;filter:drop-shadow(0 3px 16px rgba(224,26,56,.42))}
+  animation:shimmer 4.6s linear infinite;filter:drop-shadow(0 4px 20px rgba(224,26,56,.4))}
 .intro-divider{display:flex;align-items:center;justify-content:center;gap:14px;max-width:660px;margin:24px auto 2px}
 .intro-divider .dline{flex:1;height:2px;border-radius:99px;position:relative;overflow:hidden;
   background:linear-gradient(90deg,transparent,var(--gold) 55%,var(--gold2))}
@@ -546,7 +549,7 @@ footer a{color:var(--muted)}
   .intro{padding:62px 0 16px}
   .intro-beam{width:130px}
   .intro-panel{border-radius:24px;padding-left:16px;padding-right:16px}
-  .intro-title{letter-spacing:.02em}
+  .intro-title .caps{letter-spacing:.34em;text-indent:.34em}
   .intro-emblem .rose-svg{width:44px}
   .intro-emblem .rev-svg{width:70px}
   .intro-divider{gap:9px}
