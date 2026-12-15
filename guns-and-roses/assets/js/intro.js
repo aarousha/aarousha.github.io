@@ -16,9 +16,9 @@
       document.body.classList.remove("entry-locked");
       return;
     }
-    /* Music plays once for 30 seconds — never on loop — fading out over
-       the final 2 seconds. The toggle can then replay those 30 seconds. */
-    var TARGET = 0.55, MUSIC_SECONDS = 30, FADE_OUT_SECONDS = 2,
+    /* Music plays once for 20 seconds — never on loop — fading out over
+       the final 2 seconds. The toggle can then replay those 20 seconds. */
+    var TARGET = 0.55, MUSIC_SECONDS = 20, FADE_OUT_SECONDS = 2,
         started = false, finished = false, userMuted = false, wasPlaying = false,
         fadeTimer = null, limitTimer = null, wantPlay = false, fadingOut = false,
         playSeq = 0, ready = false, playing = false, entered = false;
@@ -64,7 +64,7 @@
       btn.classList.toggle("playing", playingNow);
       btn.setAttribute("aria-pressed", playingNow ? "true" : "false");
       btn.setAttribute("aria-label", playingNow ? "Turn music off" :
-        (finished ? "Replay music for 30 seconds" : "Turn music on"));
+        (finished ? "Replay music for 20 seconds" : "Turn music on"));
       label.textContent = playingNow ? "Music on" :
         (finished ? "Replay music" : (started ? "Music off" : "Tap for music"));
     }
@@ -91,7 +91,7 @@
       setUI(false);
     }
     /* Watch the track position, not wall-clock time, so pausing while the
-       tab is hidden does not eat into the 30 seconds of music. */
+       tab is hidden does not eat into the 20 seconds of music. */
     function startLimitWatch(){
       clearLimitWatch();
       limitTimer = setInterval(function(){
@@ -154,7 +154,7 @@
         fadeTo(0, 450, function(){ if(!wantPlay) audio.pause(); });
         setUI(false);
       } else {
-        /* Pressed after the 30 seconds finished: replay them once.
+        /* Pressed after the 20 seconds finished: replay them once.
            Pressed after a manual stop: resume where it left off. */
         var replay = finished;
         userMuted = false; started = true;

@@ -36,6 +36,9 @@ button,input,select{min-height:44px;font:inherit}
 .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
   padding:56px 0 64px}
 .presenters{text-align:center}
+.cafe-logo{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;object-fit:cover;
+  background:#000;border:1px solid rgba(212,162,78,.65);
+  box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 22px rgba(212,162,78,.28)}
 .presenters .who{font-family:'Cinzel',serif;font-size:clamp(.82rem,2.4vw,1rem);letter-spacing:.14em;color:var(--gold2)}
 .presenters .who b{color:var(--cream);font-weight:700}
 .presenters .amp{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--red);font-size:1.3em;padding:0 .15em}
@@ -470,13 +473,14 @@ footer a{color:var(--muted)}
 .intro-kicker::before,.intro-kicker::after{content:"";width:min(88px,18vw);height:1px;
   background:linear-gradient(90deg,transparent,var(--red))}
 .intro-kicker::after{background:linear-gradient(90deg,var(--red),transparent)}
-.intro-title{font-family:'Bodoni Moda','Playfair Display',Didot,'Bodoni MT','Times New Roman',serif;
-  font-size:clamp(1.72rem,7.3vw,4.25rem);font-weight:850;line-height:1.12;letter-spacing:.045em;text-transform:uppercase;
-  color:#fdf6e3;text-shadow:0 6px 34px rgba(0,0,0,.65)}
+/* Royal-gold display + gothic-gold accents, echoing the poster's title */
+.intro-title{font-family:'Cinzel Decorative','Cinzel','Playfair Display','Times New Roman',serif;
+  font-size:clamp(1.3rem,6.4vw,3.9rem);font-weight:700;line-height:1.28;letter-spacing:.05em;text-transform:uppercase;
+  color:#f3d18a;text-shadow:0 2px 0 rgba(92,61,16,.85),0 6px 34px rgba(0,0,0,.65),0 0 26px rgba(212,162,78,.35)}
 .intro-title .tline{display:block;white-space:nowrap}
-.intro-title em{font-family:'Pinyon Script','Great Vibes','Snell Roundhand','Apple Chancery',cursive;
-  font-style:normal;font-weight:400;font-size:1.52em;line-height:.72;letter-spacing:0;text-transform:lowercase;
-  vertical-align:-.1em;padding:0 .1em .06em;
+.intro-title em{font-family:'Pirata One','Cinzel Decorative','Cinzel','Times New Roman',serif;
+  font-style:normal;font-weight:400;font-size:1.42em;line-height:.9;letter-spacing:.01em;text-transform:capitalize;
+  vertical-align:-.06em;padding:0 .06em .04em;
   background:linear-gradient(100deg,#9a6f2a 0%,#d4a24e 22%,#ffeec0 44%,#e01a38 70%,#f3d18a 100%);
   background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shimmer 4.6s linear infinite;filter:drop-shadow(0 3px 16px rgba(224,26,56,.42))}
