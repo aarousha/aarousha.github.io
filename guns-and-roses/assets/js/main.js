@@ -72,10 +72,39 @@
     });
   }
 
-  /* booking */
+  /* booking — Booking ID is fixed from the mobile number:
+     same 10-digit mobile always gives the same GR-XXXXXX,
+     on every visit and every device. No randomness. */
   var qty = 2;
-  var bid = "GR-" + Math.random().toString(36).slice(2,8).toUpperCase();
-  document.getElementById("bidVal").textContent = bid;
+  function normalizeMobile(v){
+    var d = String(v || "").replace(/\D/g,"");
+    if(d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+    else if(d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+    return d;
+  }
+  function bookingIdFor(mob){
+    var s = "guns-roses-2026:" + mob, h = 2166136261, i;
+    for(i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16; h = Math.imul(h, 2246822507);
+    h ^= h >>> 13; h = Math.imul(h, 3266489909);
+    h ^= h >>> 16;
+    var code = ((h >>> 0) % 2176782336).toString(36).toUpperCase();
+    while(code.length < 6) code = "0" + code;
+    return "GR-" + code;
+  }
+  var mobInput = document.getElementById("fMobile");
+  function currentBid(){
+    var mob = normalizeMobile(mobInput.value);
+    return /^[6-9]\d{9}$/.test(mob) ? bookingIdFor(mob) : null;
+  }
+  function updateBid(){
+    document.getElementById("bidVal").textContent = currentBid() || "GR-••••••";
+  }
+  mobInput.addEventListener("input", updateBid);
+  updateBid();
   var typeSel = document.getElementById("fType");
   function price(){ return parseInt(typeSel.options[typeSel.selectedIndex].getAttribute("data-price"),10); }
   function render(){
@@ -93,12 +122,14 @@
         mob = document.getElementById("fMobile"),
         ok = true;
     var nameVal = name.value.trim();
-    var mobVal = mob.value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+    var mobVal = normalizeMobile(mob.value);
     if(!nameVal){ name.classList.add("err"); document.getElementById("eName").classList.add("show"); ok=false; }
     else { name.classList.remove("err"); document.getElementById("eName").classList.remove("show"); }
     if(!/^[6-9]\d{9}$/.test(mobVal)){ mob.classList.add("err"); document.getElementById("eMobile").classList.add("show"); ok=false; }
     else { mob.classList.remove("err"); document.getElementById("eMobile").classList.remove("show"); }
     if(!ok) return;
+    var bid = bookingIdFor(mobVal);
+    document.getElementById("bidVal").textContent = bid;
     var total = price()*qty;
     var msg = [
       "Hello! I want to book tickets for The Guns & Roses — Year End Celebration.",
