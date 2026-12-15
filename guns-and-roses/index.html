@@ -562,6 +562,83 @@ footer a{color:var(--muted)}
   .intro-lede{font-size:1rem;line-height:1.75}
 }
 
+/* ===== ENTRY OVERLAY — one tap in, music playing ===== */
+body.entry-locked{overflow:hidden}
+.entry-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior:contain;touch-action:manipulation;cursor:pointer;text-align:center;
+  padding:28px 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:radial-gradient(900px 540px at 50% -8%,rgba(212,162,78,.24),transparent 62%),
+             radial-gradient(720px 520px at 88% 32%,rgba(200,16,46,.20),transparent 62%),
+             radial-gradient(720px 520px at 10% 78%,rgba(143,10,32,.22),transparent 62%),
+             linear-gradient(180deg,#160d07,#0a0705 78%);
+  transition:opacity .65s ease}
+.entry-overlay.entry-gone{opacity:0}
+.entry-beam{position:absolute;top:-14%;width:200px;height:135%;pointer-events:none;opacity:.45;
+  clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(7px);transform-origin:top center}
+.entry-beam.left{left:4%;background:linear-gradient(180deg,rgba(224,26,56,.42),rgba(224,26,56,0) 74%);
+  animation:sweep 10s ease-in-out infinite alternate}
+.entry-beam.right{right:4%;background:linear-gradient(180deg,rgba(243,209,138,.42),rgba(243,209,138,0) 74%);
+  animation:sweep 12s ease-in-out infinite alternate-reverse}
+.entry-inner{position:relative;width:min(680px,100%);margin:auto;overflow:hidden;
+  padding:clamp(36px,6vw,58px) clamp(20px,6vw,60px) clamp(32px,5vw,48px);
+  border:1px solid rgba(212,162,78,.48);border-radius:30px;
+  background:radial-gradient(560px 320px at 50% -6%,rgba(243,209,138,.20),transparent 68%),
+             radial-gradient(460px 340px at 6% 110%,rgba(200,16,46,.32),transparent 68%),
+             radial-gradient(460px 340px at 96% 110%,rgba(212,162,78,.20),transparent 68%),
+             linear-gradient(165deg,rgba(56,13,19,.86),rgba(18,11,7,.97) 48%,rgba(44,28,10,.88));
+  box-shadow:0 34px 90px rgba(0,0,0,.72),inset 0 1px 0 rgba(243,209,138,.35),0 0 64px rgba(143,10,32,.32);
+  animation:entryIn .8s cubic-bezier(.2,.75,.25,1) both}
+@keyframes entryIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.entry-inner::before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),var(--gold2),var(--red),transparent)}
+.entry-presenters{font-family:'Cinzel',serif;font-size:clamp(.68rem,2.6vw,.86rem);letter-spacing:.16em;
+  line-height:1.7;color:var(--gold2)}
+.entry-presenters b{color:var(--cream)}
+.entry-presenters .amp{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--red);font-size:1.35em;padding:0 .12em}
+.entry-the{margin-top:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+  font-size:clamp(1.6rem,5vw,2.3rem);color:var(--gold2);line-height:1}
+.entry-title{font-family:'Cinzel',serif;font-weight:800;line-height:1.02;letter-spacing:.01em;
+  font-size:clamp(2.55rem,10.5vw,4.9rem);
+  background:linear-gradient(100deg,#8a5f1e 0%,#d4a24e 22%,#ffe9b0 42%,#d4a24e 58%,#8a5f1e 80%,#f3d18a 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 5.5s linear infinite;filter:drop-shadow(0 3px 14px rgba(212,162,78,.25))}
+.entry-year{margin-top:14px;font-family:'Cinzel',serif;letter-spacing:.48em;text-indent:.48em;
+  font-size:clamp(.76rem,3vw,1rem);color:var(--cream);animation:yearGlow 3.4s ease-in-out infinite}
+.entry-rule{display:flex;align-items:center;gap:14px;max-width:420px;margin:22px auto 0}
+.entry-rule::before,.entry-rule::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.entry-rule span{color:var(--red);font-size:.95rem;animation:meetPulse 2.4s ease-in-out infinite}
+.entry-meta{margin-top:20px;color:var(--muted);font-size:1.02rem;line-height:1.75;font-weight:300}
+.entry-meta b{color:var(--gold2);font-weight:600}
+.entry-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+  gap:14px;min-height:66px;margin-top:32px;padding:15px 38px 15px 22px;border:1px solid rgba(255,233,176,.75);
+  border-radius:999px;cursor:pointer;color:#241503;font-family:'Outfit',system-ui,sans-serif;
+  font-size:clamp(1.18rem,4.6vw,1.38rem);font-weight:700;letter-spacing:.02em;
+  background:linear-gradient(180deg,#f3d18a,#c8923c);
+  box-shadow:0 14px 42px rgba(212,162,78,.42),0 10px 34px rgba(200,16,46,.34);
+  transition:transform .18s ease;animation:entryPulse 1.9s ease-in-out infinite}
+.entry-btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:45%;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);
+  animation:btnShine 3.2s ease-in-out infinite}
+@keyframes entryPulse{0%,100%{box-shadow:0 14px 42px rgba(212,162,78,.42),0 0 0 0 rgba(224,26,56,.5)}
+  50%{box-shadow:0 14px 48px rgba(212,162,78,.62),0 0 0 12px rgba(224,26,56,0)}}
+.entry-btn:hover{transform:translateY(-2px)}
+.entry-btn:active{transform:scale(.97)}
+.entry-btn:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+.entry-note{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;
+  background:linear-gradient(180deg,#e01a38,#9c0b24);color:#fff;font-size:1.35rem;line-height:1;
+  box-shadow:0 6px 18px rgba(200,16,46,.55)}
+.entry-sub{margin-top:18px;color:var(--muted);font-size:.98rem;font-weight:300}
+.entry-sub b{color:var(--cream);font-weight:600}
+@media(max-height:620px){
+  .entry-inner{padding-top:26px;padding-bottom:24px}
+  .entry-the{margin-top:12px}
+  .entry-title{font-size:clamp(2.1rem,9vw,3.4rem)}
+  .entry-meta{margin-top:14px;line-height:1.55}
+  .entry-btn{margin-top:22px;min-height:58px}
+  .entry-sub{margin-top:12px}
+}
+
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;gap:36px;padding:44px 0 52px}
   .poster-card{width:min(340px,86vw)}
@@ -590,9 +667,30 @@ footer a{color:var(--muted)}
   #petals{display:none}
 }
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}.act .fx *,.act .eq i,.act .ripple i{animation-play-state:running!important}</style></noscript>
+<noscript><style>.reveal{opacity:1;transform:none}.act .fx *,.act .eq i,.act .ripple i{animation-play-state:running!important}#entryOverlay{display:none!important}body.entry-locked{overflow:auto!important}</style></noscript>
 </head>
-<body>
+<body class="entry-locked">
+
+<!-- ENTRY — one tap in, music playing (dismissed automatically if autoplay is allowed) -->
+<div id="entryOverlay" class="entry-overlay" role="dialog" aria-modal="true" aria-labelledby="entryTitle" aria-describedby="entrySub">
+  <div class="entry-beam left" aria-hidden="true"></div>
+  <div class="entry-beam right" aria-hidden="true"></div>
+  <div class="entry-inner">
+    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+    <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+    <p class="entry-presenters"><b>THE CARS &amp; COFFEE CAFÉ</b><span class="amp">&amp;</span><b>ZAI'RA EVENTS</b></p>
+    <p class="entry-the">The</p>
+    <p class="entry-title" id="entryTitle">GUNS &amp; ROSES</p>
+    <p class="entry-year">YEAR END CELEBRATION</p>
+    <div class="entry-rule" aria-hidden="true"><span>✦</span></div>
+    <p class="entry-meta"><b>Wed, 30 Dec 2026</b> · 5:00 PM – Midnight<br>HYPE Cafe &amp; Bistro, Murakambattu, Chittoor</p>
+    <button id="entryBtn" class="entry-btn" type="button">
+      <span class="entry-note" aria-hidden="true">♪</span><span>Tap to Enter</span>
+    </button>
+    <p class="entry-sub" id="entrySub">One tap and the night begins — <b>with music</b></p>
+  </div>
+</div>
+
 <canvas id="petals" aria-hidden="true"></canvas>
 
 <!-- HERO -->
@@ -1065,13 +1163,22 @@ footer a{color:var(--muted)}
     window.open("https://wa.me/917892674861?text=" + encodeURIComponent(msg), "_blank");
   });
 
-  /* party music — try on open, start on first tap anywhere, toggle to mute */
+  /* party music — autoplay attempt on open; if the browser blocks sound,
+     a full-screen entry overlay takes one tap anywhere, starts the music
+     inside that tap and fades away revealing the page already playing.
+     First tap anywhere and the toggle keep working after entry. */
   (function(){
     var audio = document.getElementById("bgMusic");
     var btn = document.getElementById("musicToggle");
     var label = document.getElementById("musicLabel");
-    if(!audio || !btn) return;
-    var TARGET = 0.5, started = false, userMuted = false, wasPlaying = false, fadeTimer = null, wantPlay = false;
+    var overlay = document.getElementById("entryOverlay");
+    var entryBtn = document.getElementById("entryBtn");
+    if(!audio || !btn){
+      if(overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      document.body.classList.remove("entry-locked");
+      return;
+    }
+    var TARGET = 0.5, started = false, userMuted = false, wasPlaying = false, fadeTimer = null, wantPlay = false, entered = false;
     audio.volume = 0;
     /* Single-file export inlines the mp3 as data:application/octet-stream,
        which mobile browsers refuse to play as audio. Rebuild it as a Blob
@@ -1123,22 +1230,47 @@ footer a{color:var(--muted)}
         if(p >= 1){ clearInterval(fadeTimer); fadeTimer = null; if(done) done(); }
       }, 50);
     }
+    function dismissOverlay(auto){
+      if(entered) return;
+      entered = true;
+      document.body.classList.remove("entry-locked");
+      if(!overlay) return;
+      overlay.setAttribute("aria-hidden", "true");
+      if(entryBtn) entryBtn.tabIndex = -1;
+      overlay.classList.add("entry-gone");
+      setTimeout(function(){
+        if(overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      }, reduced ? 60 : 720);
+      if(!auto){
+        try{ btn.focus({preventScroll:true}); }catch(e){ /* focus is a nicety, never a blocker */ }
+      }
+    }
+    function enter(){
+      if(entered) return;
+      userMuted = false;
+      if(!started) audio.volume = 0;
+      play(); /* synchronous inside the tap, so the browser allows sound */
+      dismissOverlay(false);
+    }
     function play(){
-      if(userMuted) return;
+      if(userMuted) return (typeof Promise !== "undefined") ? Promise.resolve(false) : null;
       wantPlay = true;
       if(fadeTimer){ clearInterval(fadeTimer); fadeTimer = null; } /* cancel any pending fade-out pause */
       var promise = audio.play();
       if(promise && promise.then){
-        promise.then(function(){
+        return promise.then(function(){
           started = true; setUI(true); fadeTo(TARGET, 1600);
           document.removeEventListener("pointerdown", firstTap, true);
           document.removeEventListener("touchend", firstTap, true);
           document.removeEventListener("click", firstTap, true);
           document.removeEventListener("keydown", firstTap, true);
-        }).catch(function(){ wantPlay = false; setUI(false); });
-      } else {
-        started = true; setUI(true); fadeTo(TARGET, 1600);
+          dismissOverlay(true); /* autoplay was allowed — never block the page */
+          return true;
+        }).catch(function(){ wantPlay = false; setUI(false); return false; });
       }
+      started = true; setUI(true); fadeTo(TARGET, 1600);
+      dismissOverlay(true);
+      return (typeof Promise !== "undefined") ? Promise.resolve(true) : null;
     }
     function firstTap(ev){
       if(ev.target && ev.target.closest && ev.target.closest("#musicToggle")) return;
@@ -1148,6 +1280,15 @@ footer a{color:var(--muted)}
     document.addEventListener("touchend", firstTap, true);
     document.addEventListener("click", firstTap, true);
     document.addEventListener("keydown", firstTap, true);
+    if(overlay){
+      overlay.addEventListener("pointerdown", enter);
+      overlay.addEventListener("click", enter);
+      overlay.addEventListener("keydown", function(ev){
+        if(ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar"){
+          ev.preventDefault(); enter();
+        }
+      });
+    }
     btn.addEventListener("pointerdown", function(ev){ ev.stopPropagation(); });
     btn.addEventListener("click", function(ev){
       ev.stopPropagation();
@@ -1168,7 +1309,20 @@ footer a{color:var(--muted)}
       }
     });
     setUI(false);
-    play(); /* browsers usually block this; first tap starts it instead */
+    /* True autoplay attempt: if this browser allows sound on open, the
+       music starts and the entry overlay dismisses itself. If it blocks
+       sound (the usual phone rule), the overlay stays for one tap. */
+    var autoTry = play();
+    if(autoTry && autoTry.then){
+      autoTry.then(function(ok){
+        if(!ok && !entered && entryBtn){
+          try{ entryBtn.focus({preventScroll:true}); }catch(e){ /* ignore */ }
+        }
+      });
+    }
+    window.addEventListener("load", function(){
+      if(!started && !entered && !userMuted) play();
+    });
   })();
 
   /* falling rose petals */
